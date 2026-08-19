@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #07111f;
+  --navy-900: #0b192a;
+  --navy-800: #11243a;
+  --navy-700: #1a314a;
+  --gold-600: #a98a52;
+  --gold-500: #c1a064;
+  --gold-400: #d2b77f;
+  --gold-300: #e1cfa5;
+  --ivory-50: #f8f6f1;
+  --ivory-100: #f1ede5;
+  --ivory-200: #e7e0d4;
+  --text-on-dark: #f7f4ed;
+  --text-muted-dark: #b7c0cc;
+  --text-subtle-dark: #8491a1;
+  --text-on-light: #101c2a;
+  --text-muted-light: #4d5967;
+  --text-subtle-light: #727b86;
+  --success: #47735b;
+  --warning: #a36d35;
+  --error: #9c4a4a;
+  --focus: #d2b77f;
+  --focus-on-light: var(--navy-700);
+  --focus-on-dark: var(--gold-400);
+
+  --background: var(--ivory-50);
+  --foreground: var(--text-on-light);
+  --background-dark: var(--navy-950);
+  --background-dark-soft: var(--navy-900);
+  --surface-dark: var(--navy-800);
+  --background-light: var(--ivory-50);
+  --background-light-soft: var(--ivory-100);
+  --surface-light: #ffffff;
+  --accent: var(--gold-500);
+  --accent-light: var(--gold-400);
+  --accent-dark: var(--gold-600);
+  --border-on-dark: rgba(247, 244, 237, 0.14);
+  --border-on-light: rgba(16, 28, 42, 0.14);
+
+  --text-display: clamp(3.25rem, 6vw, 6.5rem);
+  --text-h2: clamp(2.5rem, 4.5vw, 4.75rem);
+  --text-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --container-default: 1280px;
+  --container-wide: 1440px;
+  --container-narrow: 800px;
+  --shadow-soft: 0 12px 40px rgba(7, 17, 31, 0.1);
+  --shadow-raised: 0 24px 64px rgba(7, 17, 31, 0.16);
+  --shadow-dark: 0 20px 56px rgba(0, 0, 0, 0.24);
+  --duration-fast: 150ms;
+  --duration-default: 250ms;
+  --duration-enter: 500ms;
+  --duration-long: 650ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-background-dark: var(--background-dark);
+  --color-background-dark-soft: var(--background-dark-soft);
+  --color-background-light-soft: var(--background-light-soft);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-light: var(--surface-light);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-text-on-dark: var(--text-on-dark);
+  --color-text-muted-dark: var(--text-muted-dark);
+  --color-text-subtle-dark: var(--text-subtle-dark);
+  --color-text-on-light: var(--text-on-light);
+  --color-text-muted-light: var(--text-muted-light);
+  --color-text-subtle-light: var(--text-subtle-light);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--text-subtle-light) var(--background-light-soft);
+  scrollbar-width: thin;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+blockquote,
+.font-editorial {
+  font-family: var(--font-display), serif;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 70ch;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:where(section[id], main[id]) {
+  scroll-margin-top: 5rem;
+}
+
+::selection {
+  background: var(--gold-400);
+  color: var(--navy-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-light-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--background-light-soft);
+  border-radius: var(--radius-pill);
+  background: var(--text-subtle-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
